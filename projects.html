@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --white:#FFFFFF;--cream:#F5F2E4;--gray:#E8E8E3;--black:#141414;
+      --muted:#888885;--faint:#BBBBBA;
+      --lw:#E0E0E0;--lc:#CCCCB8;--lg:#C8C8C2;--ld:rgba(255,255,255,0.1);
+      --font:'Helvetica Neue',HelveticaNeue,Helvetica,'Barlow',Arial,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    body{font-family:var(--font);font-size:14px;color:var(--black);-webkit-font-smoothing:antialiased;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    button{font-family:var(--font);cursor:pointer}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fi{opacity:0;animation:fadeIn .6s var(--ease) forwards}
+    .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.22s}.d4{animation-delay:.34s}
+    nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav-logo{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--black)}
+    .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+    .nav-links li a{font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--muted);transition:color .15s}
+    .nav-links li a:hover,.nav-links li a.active{color:var(--black)}
+    .nav-cta{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;transition:opacity .15s}
+    .nav-cta:hover{opacity:.45}
+    .nav-dk .nav-logo{color:rgba(255,255,255,.65)}
+    .nav-dk .nav-links li a{color:rgba(255,255,255,.35)}
+    .nav-dk .nav-links li a:hover,.nav-dk .nav-links li a.active{color:rgba(255,255,255,.85)}
+    .nav-dk .nav-cta{color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.25)}
+    .s{padding:88px 48px;border-bottom:.5px solid}
+    .s.w{background:var(--white);border-color:var(--lw);--ln:var(--lw)}
+    .s.c{background:var(--cream);border-color:var(--lc);--ln:var(--lc)}
+    .s.g{background:var(--gray);border-color:var(--lg);--ln:var(--lg)}
+    .s.b{background:var(--black);border-color:var(--ld);--ln:var(--ld)}
+    .s-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:52px;display:flex;align-items:center;gap:16px}
+    .s.b .s-label{color:rgba(255,255,255,.3)}
+    .s-label::after{content:'';flex:1;height:.5px;background:var(--ln,#E0E0E0)}
+    .big-h{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.05;color:var(--black)}
+    .s.b .big-h{color:var(--white)}
+    .body-p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:10px;max-width:560px}
+    .tlink{font-size:12px;font-weight:500;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;display:inline-block;margin-top:16px;transition:opacity .15s}
+    .tlink:hover{opacity:.45}
+    .s.b .tlink{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.25)}
+    .work-row{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .work-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .work-row:hover{opacity:.4}
+    .wr-title{font-size:clamp(18px,2.8vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1.1;margin-bottom:4px}
+    .s.b .wr-title{color:var(--white)}
+    .wr-meta{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .s.b .wr-meta{color:rgba(255,255,255,.3)}
+    .wr-num{font-size:clamp(14px,1.8vw,20px);font-weight:300;color:var(--faint);flex-shrink:0}
+    .s.b .wr-num{color:rgba(255,255,255,.18)}
+    .erow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:.5px solid var(--ln,#E0E0E0)}
+    .erow:first-child{border-top:.5px solid var(--ln,#E0E0E0)}
+    .er-title{font-size:13.5px;font-weight:500;color:var(--black);margin-bottom:2px;line-height:1.3}
+    .s.b .er-title{color:var(--white)}
+    .er-sub{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .er-yr{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;padding-top:2px;flex-shrink:0}
+    .wrow{display:flex;gap:24px;align-items:baseline;padding:17px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .wrow:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .wrow:hover{opacity:.4}
+    .wcat{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);min-width:76px;flex-shrink:0;padding-top:2px}
+    .wtitle{font-size:15px;font-weight:600;color:var(--black);flex:1;line-height:1.3;letter-spacing:-.01em}
+    .wmeta{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;flex-shrink:0}
+    .cr-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s}
+    .cr-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .cr-row:hover{opacity:.4}.cr-row.dim{opacity:.3;cursor:default}.cr-row.dim:hover{opacity:.3}
+    .cr-name{font-size:15px;font-weight:600;color:var(--black);margin-bottom:2px;letter-spacing:-.01em}
+    .cr-type{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .tag{font-size:10px;padding:2px 9px;border:.5px solid var(--faint);color:var(--muted);display:inline-block}
+    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+    .badge{font-size:9.5px;font-weight:500;letter-spacing:.04em;padding:3px 10px;border:1px solid;flex-shrink:0}
+    .badge-free{border-color:var(--black);color:var(--black)}
+    .badge-prev{border-color:var(--faint);color:var(--faint)}
+    .badge-soon{border-color:var(--faint);color:var(--faint);border-style:dashed}
+    .btn-dark{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--black);color:var(--white);border:1px solid var(--black);transition:opacity .15s}
+    .btn-dark:hover{opacity:.72}
+    .btn-ghost{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:var(--black);border:1px solid var(--lw);transition:border-color .15s}
+    .btn-ghost:hover{border-color:var(--black)}
+    .btn-light{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--cream);color:var(--black);border:1px solid var(--cream);transition:opacity .15s}
+    .btn-light:hover{opacity:.8}
+    .btn-ghost-dark{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);transition:opacity .15s}
+    .btn-ghost-dark:hover{opacity:.7}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .pull{border-left:1px solid var(--black);padding:4px 0 4px 20px;margin:20px 0}
+    .pull p{font-size:17px;font-weight:300;font-style:italic;line-height:1.45;color:var(--black)}
+    .s.b .pull{border-color:rgba(255,255,255,.25)}.s.b .pull p{color:rgba(255,255,255,.65)}
+    footer{background:var(--black);border-top:.5px solid rgba(255,255,255,.08);padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .fl{font-size:12px;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.5)}
+    .flinks{display:flex;gap:24px}
+    .flinks a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.22);transition:color .15s}
+    .flinks a:hover{color:rgba(255,255,255,.6)}
+    .fc{font-size:10px;color:rgba(255,255,255,.12)}
+    @media(max-width:900px){nav{padding:16px 24px}.s{padding:60px 24px}footer{padding:18px 24px;flex-direction:column;align-items:flex-start}}
+    @media(max-width:600px){.nav-links{display:none}.wr-title{font-size:20px}.wtitle{font-size:14px}.wmeta{display:none}}
+</style>
+</head>
+<body>
+<nav class="fi d1 nav-dk"><a href="index.html" class="nav-logo">Your Name</a><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="projects.html" class="active">Projects</a></li><li><a href="cv.html">CV</a></li><li><a href="creative.html">Creative</a></li><li><a href="writing.html">Writing</a></li><li><a href="/cdn-cgi/l/email-protection#443d2b31042129252d286a272b29" class="nav-cta">Say hello</a></li></ul></nav>
+<section class="s b fi d1" style="padding-top:88px">
+  <p class="s-label">Projects</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:56px;max-width:1100px">
+    <h1 class="big-h" style="font-size:clamp(40px,6vw,72px);color:var(--white)">Self-Initiated<br>Work</h1>
+    <p style="font-size:14px;font-weight:300;color:rgba(255,255,255,.45);line-height:1.85">Projects I started because the question was worth pursuing.</p>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:40px" id="filters">
+    <button onclick="fp('all',this)" class="fbtn" style="font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;background:var(--white);color:var(--black);border:1px solid var(--white);cursor:pointer;font-family:var(--font)">All</button>
+    <button onclick="fp('tool',this)" class="fbtn" style="font-size:10.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;background:transparent;color:rgba(255,255,255,.4);border:.5px solid rgba(255,255,255,.15);cursor:pointer;font-family:var(--font)">Tool</button>
+    <button onclick="fp('research',this)" class="fbtn" style="font-size:10.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;background:transparent;color:rgba(255,255,255,.4);border:.5px solid rgba(255,255,255,.15);cursor:pointer;font-family:var(--font)">Research</button>
+    <button onclick="fp('design',this)" class="fbtn" style="font-size:10.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;background:transparent;color:rgba(255,255,255,.4);border:.5px solid rgba(255,255,255,.15);cursor:pointer;font-family:var(--font)">Design</button>
+    <button onclick="fp('writing',this)" class="fbtn" style="font-size:10.5px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;background:transparent;color:rgba(255,255,255,.4);border:.5px solid rgba(255,255,255,.15);cursor:pointer;font-family:var(--font)">Writing</button>
+  </div>
+  <div id="pgrid">
+    <a href="#" class="work-row" data-t="tool research"><div><p class="wr-title" style="color:var(--white)">Python automation for research operations</p><p class="wr-meta" style="color:rgba(255,255,255,.3)">48-hour backlog → 1 minute · Built solo · Python</p></div><p class="wr-num">/23</p></a>
+    <a href="#" class="work-row" data-t="research"><div><p class="wr-title" style="color:var(--white)">Psychometric assessment development</p><p class="wr-meta" style="color:rgba(255,255,255,.3)">Item writing · Construct validation · 20-day sprint</p></div><p class="wr-num">/23</p></a>
+    <a href="#" class="work-row" data-t="tool design"><div><p class="wr-title" style="color:var(--white)">Structured interview guide builder</p><p class="wr-meta" style="color:rgba(255,255,255,.3)">Two minutes to generate · Design · P&O</p></div><p class="wr-num">/24</p></a>
+    <a href="#" class="work-row" data-t="research"><div><p class="wr-title" style="color:var(--white)">Decision-making framework for ambiguous situations</p><p class="wr-meta" style="color:rgba(255,255,255,.3)">Research · Psychology · Personal practice</p></div><p class="wr-num">/24</p></a>
+    <a href="#" class="work-row" data-t="writing research"><div><p class="wr-title" style="color:var(--white)">A field guide to working across disciplines</p><p class="wr-meta" style="color:rgba(255,255,255,.3)">Writing · Ongoing</p></div><p class="wr-num">/24</p></a>
+  </div>
+</section>
+
+<section class="s c">
+  <p class="s-label">About the projects</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1100px">
+    <div>
+      <p class="body-p">Most of these started as personal tools — something built for my own thinking, workflow, or understanding. A few grew into things other people found useful too.</p>
+      <p class="body-p">They span research, design, psychology, organisational behaviour, and occasionally just a question I couldn't let go of. Some are polished. Some are still in progress. All of them are honest.</p>
+    </div>
+    <div>
+      <p class="body-p">If something here addresses a problem you're working on, or if you'd like to collaborate on building something — feel free to get in touch.</p>
+      <div class="btns" style="margin-top:20px"><a href="/cdn-cgi/l/email-protection#94edfbe1d4f1f9f5fdf8baf7fbf9" class="btn-dark">Get in touch</a></div>
+    </div>
+  </div>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function fp(t,el){
+  document.querySelectorAll('.fbtn').forEach(b=>{
+    b.style.background='transparent';b.style.color='rgba(255,255,255,.4)';
+    b.style.border='.5px solid rgba(255,255,255,.15)';b.style.fontWeight='400';
+  });
+  el.style.background='var(--white)';el.style.color='var(--black)';
+  el.style.border='1px solid var(--white)';el.style.fontWeight='500';
+  document.querySelectorAll('#pgrid .work-row').forEach(r=>{
+    r.style.display=(t==='all'||(r.dataset.t||'').includes(t))?'':'none';
+  });
+}
+</script>
+<footer><span class="fl">Your Name</span><div class="flinks"><a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopene

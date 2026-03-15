@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --white:#FFFFFF;--cream:#F5F2E4;--gray:#E8E8E3;--black:#141414;
+      --muted:#888885;--faint:#BBBBBA;
+      --lw:#E0E0E0;--lc:#CCCCB8;--lg:#C8C8C2;--ld:rgba(255,255,255,0.1);
+      --font:'Helvetica Neue',HelveticaNeue,Helvetica,'Barlow',Arial,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    body{font-family:var(--font);font-size:14px;color:var(--black);-webkit-font-smoothing:antialiased;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    button{font-family:var(--font);cursor:pointer}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fi{opacity:0;animation:fadeIn .6s var(--ease) forwards}
+    .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.22s}.d4{animation-delay:.34s}
+    nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav-logo{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--black)}
+    .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+    .nav-links li a{font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--muted);transition:color .15s}
+    .nav-links li a:hover,.nav-links li a.active{color:var(--black)}
+    .nav-cta{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;transition:opacity .15s}
+    .nav-cta:hover{opacity:.45}
+    .nav-dk .nav-logo{color:rgba(255,255,255,.65)}
+    .nav-dk .nav-links li a{color:rgba(255,255,255,.35)}
+    .nav-dk .nav-links li a:hover,.nav-dk .nav-links li a.active{color:rgba(255,255,255,.85)}
+    .nav-dk .nav-cta{color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.25)}
+    .s{padding:88px 48px;border-bottom:.5px solid}
+    .s.w{background:var(--white);border-color:var(--lw);--ln:var(--lw)}
+    .s.c{background:var(--cream);border-color:var(--lc);--ln:var(--lc)}
+    .s.g{background:var(--gray);border-color:var(--lg);--ln:var(--lg)}
+    .s.b{background:var(--black);border-color:var(--ld);--ln:var(--ld)}
+    .s-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:52px;display:flex;align-items:center;gap:16px}
+    .s.b .s-label{color:rgba(255,255,255,.3)}
+    .s-label::after{content:'';flex:1;height:.5px;background:var(--ln,#E0E0E0)}
+    .big-h{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.05;color:var(--black)}
+    .s.b .big-h{color:var(--white)}
+    .body-p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:10px;max-width:560px}
+    .tlink{font-size:12px;font-weight:500;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;display:inline-block;margin-top:16px;transition:opacity .15s}
+    .tlink:hover{opacity:.45}
+    .s.b .tlink{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.25)}
+    .work-row{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .work-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .work-row:hover{opacity:.4}
+    .wr-title{font-size:clamp(18px,2.8vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1.1;margin-bottom:4px}
+    .s.b .wr-title{color:var(--white)}
+    .wr-meta{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .s.b .wr-meta{color:rgba(255,255,255,.3)}
+    .wr-num{font-size:clamp(14px,1.8vw,20px);font-weight:300;color:var(--faint);flex-shrink:0}
+    .s.b .wr-num{color:rgba(255,255,255,.18)}
+    .erow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:.5px solid var(--ln,#E0E0E0)}
+    .erow:first-child{border-top:.5px solid var(--ln,#E0E0E0)}
+    .er-title{font-size:13.5px;font-weight:500;color:var(--black);margin-bottom:2px;line-height:1.3}
+    .s.b .er-title{color:var(--white)}
+    .er-sub{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .er-yr{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;padding-top:2px;flex-shrink:0}
+    .wrow{display:flex;gap:24px;align-items:baseline;padding:17px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .wrow:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .wrow:hover{opacity:.4}
+    .wcat{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);min-width:76px;flex-shrink:0;padding-top:2px}
+    .wtitle{font-size:15px;font-weight:600;color:var(--black);flex:1;line-height:1.3;letter-spacing:-.01em}
+    .wmeta{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;flex-shrink:0}
+    .cr-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s}
+    .cr-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .cr-row:hover{opacity:.4}.cr-row.dim{opacity:.3;cursor:default}.cr-row.dim:hover{opacity:.3}
+    .cr-name{font-size:15px;font-weight:600;color:var(--black);margin-bottom:2px;letter-spacing:-.01em}
+    .cr-type{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .tag{font-size:10px;padding:2px 9px;border:.5px solid var(--faint);color:var(--muted);display:inline-block}
+    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+    .badge{font-size:9.5px;font-weight:500;letter-spacing:.04em;padding:3px 10px;border:1px solid;flex-shrink:0}
+    .badge-free{border-color:var(--black);color:var(--black)}
+    .badge-prev{border-color:var(--faint);color:var(--faint)}
+    .badge-soon{border-color:var(--faint);color:var(--faint);border-style:dashed}
+    .btn-dark{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--black);color:var(--white);border:1px solid var(--black);transition:opacity .15s}
+    .btn-dark:hover{opacity:.72}
+    .btn-ghost{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:var(--black);border:1px solid var(--lw);transition:border-color .15s}
+    .btn-ghost:hover{border-color:var(--black)}
+    .btn-light{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--cream);color:var(--black);border:1px solid var(--cream);transition:opacity .15s}
+    .btn-light:hover{opacity:.8}
+    .btn-ghost-dark{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);transition:opacity .15s}
+    .btn-ghost-dark:hover{opacity:.7}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .pull{border-left:1px solid var(--black);padding:4px 0 4px 20px;margin:20px 0}
+    .pull p{font-size:17px;font-weight:300;font-style:italic;line-height:1.45;color:var(--black)}
+    .s.b .pull{border-color:rgba(255,255,255,.25)}.s.b .pull p{color:rgba(255,255,255,.65)}
+    footer{background:var(--black);border-top:.5px solid rgba(255,255,255,.08);padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .fl{font-size:12px;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.5)}
+    .flinks{display:flex;gap:24px}
+    .flinks a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.22);transition:color .15s}
+    .flinks a:hover{color:rgba(255,255,255,.6)}
+    .fc{font-size:10px;color:rgba(255,255,255,.12)}
+    @media(max-width:900px){nav{padding:16px 24px}.s{padding:60px 24px}footer{padding:18px 24px;flex-direction:column;align-items:flex-start}}
+    @media(max-width:600px){.nav-links{display:none}.wr-title{font-size:20px}.wtitle{font-size:14px}.wmeta{display:none}}
+</style>
+</head>
+<body>
+<nav class="fi d1"><a href="index.html" class="nav-logo">Your Name</a><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="work.html" class="active">Work</a></li><li><a href="projects.html">Projects</a></li><li><a href="cv.html">CV</a></li><li><a href="creative.html">Creative</a></li><li><a href="writing.html">Writing</a></li><li><a href="/cdn-cgi/l/email-protection#c8b1a7bd88ada5a9a1a4e6aba7a5" class="nav-cta">Say hello</a></li></ul></nav>
+<section class="s w fi d1" style="padding-top:88px">
+  <p style="font-size:12px;color:var(--muted);margin-bottom:28px"><a href="work.html" style="transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">Work</a> &nbsp;·&nbsp; Case Study</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px"><span class="tag">People &amp; Org</span><span class="tag">Change Management</span><span class="tag">Strategy</span></div>
+  <h1 class="big-h" style="font-size:clamp(28px,4vw,48px);margin-bottom:16px;max-width:760px">Redesigning the performance review process for a 2,000-person organisation</h1>
+  <p style="font-size:16px;font-weight:300;color:var(--muted);line-height:1.8;max-width:640px;margin-bottom:28px">How we dismantled a broken annual review cycle, rebuilt it around continuous feedback, and achieved 87% voluntary participation in the first quarter.</p>
+  <div style="display:flex;gap:0;border:.5px solid var(--lw);max-width:640px;margin-bottom:0">
+    <div style="flex:1;padding:12px 16px;border-right:.5px solid var(--lw)"><p style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Organisation</p><p style="font-size:13px;font-weight:500;color:var(--black)">Client Name</p></div>
+    <div style="flex:1;padding:12px 16px;border-right:.5px solid var(--lw)"><p style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Industry</p><p style="font-size:13px;font-weight:500;color:var(--black)">Field / Sector</p></div>
+    <div style="flex:1;padding:12px 16px;border-right:.5px solid var(--lw)"><p style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">My role</p><p style="font-size:13px;font-weight:500;color:var(--black)">Lead Strategist</p></div>
+    <div style="flex:1;padding:12px 16px"><p style="font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px">Year</p><p style="font-size:13px;font-weight:500;color:var(--black)">2025</p></div>
+  </div>
+</section>
+
+<section class="s b">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1100px">
+    <div style="padding:0 32px 0 0;border-right:.5px solid rgba(255,255,255,.1)"><p style="font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--white);line-height:1;margin-bottom:8px">87%</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.5">Voluntary participation in first quarter post-launch</p></div>
+    <div style="padding:0 32px;border-right:.5px solid rgba(255,255,255,.1)"><p style="font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--white);line-height:1;margin-bottom:8px">3×</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.5">Increase in feedback frequency vs. previous year</p></div>
+    <div style="padding:0 32px;border-right:.5px solid rgba(255,255,255,.1)"><p style="font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--white);line-height:1;margin-bottom:8px">6 mo</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.5">From diagnosis to full rollout across all business units</p></div>
+    <div style="padding:0 0 0 32px"><p style="font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--white);line-height:1;margin-bottom:8px">+22</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.5">Net promoter score improvement among participants</p></div>
+  </div>
+</section>
+
+<section class="s c">
+  <div style="display:grid;grid-template-columns:1fr 220px;gap:64px;align-items:start;max-width:1100px">
+    <div>
+      <div style="margin-bottom:48px" id="s1">
+        <p style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;display:flex;align-items:center;gap:12px">01 — Context <span style="flex:1;height:.5px;background:var(--lc);display:block"></span></p>
+        <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">The situation as we found it</h2>
+        <p class="body-p">The organisation had been running the same annual performance review cycle for eleven years. Participation was technically mandatory, but managers had found ways to complete the forms in under twenty minutes. Employees described the process as going through the motions.</p>
+        <div class="pull"><p>"We don't need a new form. We need people to actually want to have these conversations."</p></div>
+      </div>
+      <div style="margin-bottom:48px" id="s2">
+        <p style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;display:flex;align-items:center;gap:12px">02 — Problem <span style="flex:1;height:.5px;background:var(--lc);display:block"></span></p>
+        <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">What was actually broken</h2>
+        <p class="body-p">Three weeks of diagnostic work — manager interviews, employee focus groups, a survey of 400 people, and a review of three years of output data — surfaced a more specific picture than the brief suggested.</p>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:14px">
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7"><span style="width:4px;height:4px;border-radius:50%;background:var(--muted);margin-top:9px;flex-shrink:0;display:block"></span>Managers lacked a shared mental model of what good feedback meant</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7"><span style="width:4px;height:4px;border-radius:50%;background:var(--muted);margin-top:9px;flex-shrink:0;display:block"></span>The annual cadence meant feedback arrived too late to be useful</div>
+          <div style="display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.7"><span style="width:4px;height:4px;border-radius:50%;background:var(--muted);margin-top:9px;flex-shrink:0;display:block"></span>Psychological safety varied dramatically across teams</div>
+        </div>
+      </div>
+      <div style="margin-bottom:48px" id="s3">
+        <p style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;display:flex;align-items:center;gap:12px">03 — Approach <span style="flex:1;height:.5px;background:var(--lc);display:block"></span></p>
+        <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">How we worked through it</h2>
+        <p class="body-p">We deliberately avoided building the solution until the last possible moment. The first eight weeks were entirely diagnostic and co-design — running working sessions with managers at every level, piloting small feedback experiments, and building the capability framework before touching the system design.</p>
+      </div>
+      <div id="s4">
+        <p style="font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px;display:flex;align-items:center;gap:12px">04 — Reflection <span style="flex:1;height:.5px;background:var(--lc);display:block"></span></p>
+        <h2 style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">What I'd do differently</h2>
+        <p class="body-p">We underestimated the variance in psychological safety across teams. If I ran this again, I'd tier the rollout by team readiness, not by business unit. The structural logic made sense organisationally. The behavioural logic needed to come first.</p>
+      </div>
+    </div>
+    <aside style="position:sticky;top:80px;display:flex;flex-direction:column;gap:28px">
+      <div><p style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--black)">In this case study</p>
+        <a href="#s1" class="toc-item" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lc);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">01 — Context</a>
+        <a href="#s2" class="toc-item" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lc);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">02 — Problem</a>
+        <a href="#s3" class="toc-item" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lc);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">03 — Approach</a>
+        <a href="#s4" class="toc-item" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">04 — Reflection</a>
+      </div>
+      <div><p style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--black)">Key outcomes</p>
+        <div style="padding:12px;border:.5px solid var(--lc);margin-bottom:6px"><p style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1;margin-bottom:3px">87%</p><p style="font-size:11px;font-weight:300;color:var(--muted);line-height:1.4">Voluntary participation, Q1</p></div>
+        <div style="padding:12px;border:.5px solid var(--lc);margin-bottom:6px"><p style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1;margin-bottom:3px">3×</p><p style="font-size:11px;font-weight:300;color:var(--muted);line-height:1.4">Feedback frequency</p></div>
+        <div style="padding:12px;border:.5px solid var(--lc)"><p style="font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1;margin-bottom:3px">6 mo</p><p style="font-size:11px;font-weight:300;color:var(--muted);line-height:1.4">Diagnosis to rollout</p></div>
+      </div>
+      <div><p style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--black)">Skills &amp; methods</p>
+        <div class="tags"><span class="tag">Org Design</span><span class="tag">Facilitation</span><span class="tag">Survey Design</span><span class="tag">Change Mgmt</span><span class="tag">Co-design</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="s g">
+  <p class="s-label">More work</p>
+  <a href="case-study.html" class="work-row"><div><p class="wr-title">Competency framework design across client engagements</p><p class="wr-meta">Talent Acquisition · Assessment · 2025</p></div><p class="wr-num">/25</p></a>
+  <a href="case-study.html" class="work-row"><div><p class="wr-title">Rp484.5B project portfolio — energy infrastructure</p><p class="wr-meta">Commercial Strategy · Procurement · 2019</p></div><p class="wr-num">/19</p></a>
+</section>
+<footer><span class="fl">Your Name</span><div class="flinks"><a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a><a href="/cdn-cgi/l/email-protection#9de4f2e8ddf8f0fcf4f1b3fef2f0">Email</a><a href="cv.pdf" target="_blank" rel="noopener">Resu

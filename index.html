@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Organisational Psychology · Human Capital · Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --white:  #FFFFFF;
+      --cream:  #F5F2E4;
+      --gray:   #E8E8E3;
+      --black:  #141414;
+      --muted:  #888885;
+      --faint:  #BBBBBA;
+      --line-w: #E0E0E0;   /* divider on white */
+      --line-c: #CCCCB8;   /* divider on cream */
+      --line-g: #C8C8C2;   /* divider on gray */
+      --line-d: rgba(255,255,255,0.1); /* divider on dark */
+      --font:   'Helvetica Neue', HelveticaNeue, Helvetica, 'Barlow', Arial, sans-serif;
+      --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--black);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fi { opacity: 0; animation: fadeIn 0.65s var(--ease) forwards; }
+    .d1 { animation-delay: 0.04s; }
+    .d2 { animation-delay: 0.12s; }
+    .d3 { animation-delay: 0.22s; }
+    .d4 { animation-delay: 0.34s; }
+    .d5 { animation-delay: 0.46s; }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 48px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-size: 12.5px; font-weight: 500;
+      letter-spacing: 0.03em; color: var(--black);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links li a {
+      font-size: 11px; font-weight: 400;
+      letter-spacing: 0.06em; color: var(--muted);
+      transition: color 0.15s;
+    }
+    .nav-links li a:hover, .nav-links li a.active { color: var(--black); }
+
+    .nav-cta {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+      color: var(--black); border-bottom: 1px solid var(--black);
+      padding-bottom: 1px; transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.45; }
+
+    /* ─── HERO — white ────────────────────────────────────── */
+    .hero {
+      background: var(--white);
+      padding: 148px 48px 96px;
+      border-bottom: 0.5px solid var(--line-w);
+    }
+
+    .hero-meta {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 56px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 400;
+      letter-spacing: 0.06em; color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .hero-right {
+      text-align: right;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .hero-right p, .hero-right a {
+      font-size: 11px; font-weight: 300; color: var(--muted);
+      line-height: 1.7; transition: color 0.15s;
+    }
+    .hero-right a:hover { color: var(--black); }
+
+    .hero-name {
+      font-size: clamp(72px, 11vw, 128px);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.035em;
+      color: var(--black);
+      margin-bottom: 52px;
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 48px;
+    }
+
+    .hero-body {
+      font-size: 14px; font-weight: 300;
+      color: var(--muted); line-height: 1.85;
+      max-width: 400px;
+    }
+
+    .hero-btns { display: flex; gap: 10px; flex-shrink: 0; }
+
+    .btn-dark {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+      padding: 11px 26px; background: var(--black); color: var(--white);
+      border: 1px solid var(--black); transition: opacity 0.15s;
+    }
+    .btn-dark:hover { opacity: 0.72; }
+
+    .btn-ghost {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.05em;
+      padding: 11px 26px; background: transparent; color: var(--black);
+      border: 1px solid var(--line-w); transition: border-color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--black); }
+
+    /* ─── CREDENTIALS — cream ─────────────────────────────── */
+    .creds {
+      background: var(--cream);
+      border-bottom: 0.5px solid var(--line-c);
+      padding: 28px 48px;
+      display: flex; gap: 0;
+    }
+
+    .cred-item {
+      flex: 1; padding-right: 36px; margin-right: 36px;
+      border-right: 0.5px solid var(--line-c);
+    }
+    .cred-item:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+
+    .cred-num {
+      font-size: 30px; font-weight: 700;
+      letter-spacing: -0.025em; color: var(--black);
+      line-height: 1; margin-bottom: 5px;
+    }
+    .cred-lbl {
+      font-size: 11px; font-weight: 300;
+      color: var(--muted); line-height: 1.5;
+    }
+
+    /* ─── SECTION WRAPPER ─────────────────────────────────── */
+    .s {
+      padding: 88px 48px;
+      border-bottom: 0.5px solid var(--line-w);
+    }
+    .s.w { background: var(--white); --ln: var(--line-w); }
+    .s.c { background: var(--cream); --ln: var(--line-c); border-color: var(--line-c); }
+    .s.g { background: var(--gray);  --ln: var(--line-g); border-color: var(--line-g); }
+    .s.b {
+      background: var(--black); --ln: var(--line-d);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    .s-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 52px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .s.b .s-label { color: rgba(255,255,255,0.3); }
+    .s-label::after {
+      content: ''; flex: 1; height: 0.5px;
+      background: var(--ln, var(--line-w));
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+
+    .about-h2 {
+      font-size: clamp(32px, 4.5vw, 52px); font-weight: 700;
+      letter-spacing: -0.025em; line-height: 1.05;
+      color: var(--black); margin-bottom: 28px;
+    }
+
+    .about-p {
+      font-size: 13.5px; font-weight: 300;
+      color: var(--muted); line-height: 1.9;
+      margin-bottom: 10px; max-width: 480px;
+    }
+
+    .text-link {
+      font-size: 12px; font-weight: 500; color: var(--black);
+      border-bottom: 1px solid var(--black); padding-bottom: 1px;
+      display: inline-block; margin-top: 16px; transition: opacity 0.15s;
+    }
+    .text-link:hover { opacity: 0.45; }
+
+    .disc-list { display: flex; flex-direction: column; }
+    .disc-item {
+      padding: 16px 0; border-bottom: 0.5px solid var(--ln, var(--line-w));
+    }
+    .disc-item:first-child { border-top: 0.5px solid var(--ln, var(--line-w)); }
+    .disc-n { font-size: 9.5px; font-weight: 500; color: var(--faint); letter-spacing: 0.08em; margin-bottom: 3px; }
+    .disc-name { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 4px; letter-spacing: -0.01em; }
+    .disc-desc { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.65; }
+
+    /* ─── WORK ROWS ───────────────────────────────────────── */
+    .work-row {
+      display: flex; justify-content: space-between;
+      align-items: baseline; padding: 26px 0;
+      border-bottom: 0.5px solid var(--ln, var(--line-w));
+      cursor: pointer; transition: opacity 0.15s;
+      text-decoration: none; color: inherit;
+    }
+    .work-row:first-of-type { border-top: 0.5px solid var(--ln, var(--line-w)); }
+    .work-row:hover { opacity: 0.4; }
+
+    .wr-title {
+      font-size: clamp(20px, 3vw, 32px); font-weight: 700;
+      letter-spacing: -0.02em; color: var(--black);
+      line-height: 1.1; margin-bottom: 4px;
+    }
+    .s.b .wr-title { color: var(--white); }
+    .s.b .wr-meta  { color: rgba(255,255,255,0.35); }
+    .wr-meta { font-size: 11.5px; font-weight: 300; color: var(--muted); }
+    .wr-num {
+      font-size: clamp(16px, 2vw, 22px); font-weight: 300;
+      color: var(--faint); letter-spacing: -0.01em; flex-shrink: 0;
+    }
+    .s.b .wr-num { color: rgba(255,255,255,0.2); }
+
+    /* ─── WRITING ROWS ────────────────────────────────────── */
+    .writing-row {
+      display: flex; gap: 28px; align-items: baseline;
+      padding: 18px 0; border-bottom: 0.5px solid var(--ln, var(--line-w));
+      cursor: pointer; transition: opacity 0.15s;
+      text-decoration: none; color: inherit;
+    }
+    .writing-row:first-of-type { border-top: 0.5px solid var(--ln, var(--line-w)); }
+    .writing-row:hover { opacity: 0.4; }
+
+    .wcat {
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--faint); min-width: 80px; flex-shrink: 0; padding-top: 2px;
+    }
+    .wtitle {
+      font-size: 15px; font-weight: 600;
+      color: var(--black); flex: 1; line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .wmeta {
+      font-size: 11.5px; font-weight: 300;
+      color: var(--faint); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ─── CREATIVE ROWS ───────────────────────────────────── */
+    .cr-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0; border-bottom: 0.5px solid var(--ln, var(--line-w));
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .cr-row:first-of-type { border-top: 0.5px solid var(--ln, var(--line-w)); }
+    .cr-row:hover { opacity: 0.4; }
+    .cr-row.dim { opacity: 0.35; cursor: default; }
+    .cr-row.dim:hover { opacity: 0.35; }
+
+    .cr-name { font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 2px; letter-spacing: -0.01em; }
+    .cr-type { font-size: 11.5px; font-weight: 300; color: var(--muted); }
+    .cr-badge {
+      font-size: 9.5px; font-weight: 500; letter-spacing: 0.04em;
+      padding: 3px 10px; border: 1px solid; flex-shrink: 0;
+    }
+    .badge-free { border-color: var(--black); color: var(--black); }
+    .badge-prev { border-color: var(--faint); color: var(--faint); }
+    .badge-soon { border-color: var(--faint); color: var(--faint); border-style: dashed; }
+
+    /* ─── BIG CTA — black ─────────────────────────────────── */
+    .cta {
+      background: var(--black);
+      padding: 100px 48px;
+    }
+
+    .cta-h2 {
+      font-size: clamp(36px, 6vw, 72px); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.0;
+      color: var(--white); margin-bottom: 40px;
+      max-width: 680px;
+    }
+
+    .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-light {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+      padding: 11px 28px; background: var(--cream); color: var(--black);
+      border: 1px solid var(--cream); transition: opacity 0.15s;
+    }
+    .btn-light:hover { opacity: 0.8; }
+
+    .btn-ghost-dark {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.05em;
+      padding: 11px 28px; background: transparent;
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: opacity 0.15s;
+    }
+    .btn-ghost-dark:hover { opacity: 0.7; }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--black);
+      border-top: 0.5px solid rgba(255,255,255,0.08);
+      padding: 22px 48px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+
+    .fl { font-size: 12px; font-weight: 500; letter-spacing: 0.03em; color: rgba(255,255,255,0.5); }
+    .flinks { display: flex; gap: 24px; }
+    .flinks a {
+      font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(255,255,255,0.22); transition: color 0.15s;
+    }
+    .flinks a:hover { color: rgba(255,255,255,0.6); }
+    .fc { font-size: 10px; color: rgba(255,255,255,0.12); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 18px 24px; }
+      .hero { padding: 110px 24px 72px; }
+      .hero-meta { flex-direction: column; gap: 16px; }
+      .hero-right { text-align: left; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .creds { padding: 20px 24px; flex-wrap: wrap; gap: 16px; }
+      .cred-item { border-right: none; min-width: calc(50% - 8px); padding-right: 0; margin-right: 0; }
+      .s { padding: 64px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .cta { padding: 72px 24px; }
+      footer { padding: 20px 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero-name { font-size: 52px; }
+      .wr-title { font-size: 20px; }
+      .wtitle { font-size: 14px; }
+      .wmeta { display: none; }
+      .wcat { min-width: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="fi d1">
+    <a href="index.html" class="nav-logo">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="creative.html">Creative</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="/cdn-cgi/l/email-protection#eb92849eab8e868a8287c5888486" class="nav-cta">Say hello</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO — white -->
+  <section class="hero fi d1">
+    <div class="hero-meta">
+      <p class="hero-eyebrow">
+        Psychology / Human Capital / Strategy<br>
+        Design / Technology / Research
+      </p>
+      <div class="hero-right">
+        <a href="/cdn-cgi/l/email-protection#b6cfd9c3f6d3dbd7dfda98d5d9db"><span class="__cf_email__" data-cfemail="2950465c694c44484045074a4644">[email&#160;protected]</span></a>
+        <p>Jakarta, Indonesia</p>
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      </div>
+    </div>
+
+    <h1 class="hero-name fi d2">
+      I work<br>
+      where people,<br>
+      systems &amp;<br>
+      ideas meet.
+    </h1>
+
+    <div class="hero-bottom fi d3">
+      <p class="hero-body">
+        Practitioner across organisational psychology, human capital, and strategy —
+        with a research foundation and a record of operating across consulting,
+        infrastructure, healthcare, and technology contexts.
+        Cum Laude, Atma Jaya Catholic University. Open globally.
+      </p>
+      <div class="hero-btns">
+        <a href="work.html" class="btn-dark">View work</a>
+        <a href="cv.pdf" target="_blank" rel="noopener" class="btn-ghost">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS — cream -->
+  <div class="creds fi d4">
+    <div class="cred-item">
+      <p class="cred-num">3.75</p>
+      <p class="cred-lbl">GPA · Cum Laude<br>B.Psi Psychology · 2024</p>
+    </div>
+    <div class="cred-item">
+      <p class="cred-num">3</p>
+      <p class="cred-lbl">Certifications<br>HRCI · Google Analytics · PM</p>
+    </div>
+    <div class="cred-item">
+      <p class="cred-num">4+</p>
+      <p class="cred-lbl">Years experience<br>Consulting · Energy · Healthcare</p>
+    </div>
+    <div class="cred-item">
+      <p class="cred-num">3</p>
+      <p class="cred-lbl">Fluent languages<br>Indonesian · English · Korean</p>
+    </div>
+  </div>
+
+  <!-- ABOUT — white -->
+  <section class="s w fi d4">
+    <p class="s-label">About</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-h2">Not one thing.<br>Intentionally.</h2>
+        <p class="about-p">I came to everything else through psychology — the study of why people behave the way they do, especially in conditions of uncertainty, pressure, or change. It gave me a framework for asking questions before reaching for solutions.</p>
+        <p class="about-p">Before completing my degree I had already worked across international trade, healthcare marketing, and large-scale infrastructure — a Rp484.5B project portfolio. Most recently in workforce advisory, directing full-cycle recruitment, designing competency frameworks, and intervening in organisational crises.</p>
+        <a href="about.html" class="text-link">Read more →</a>
+      </div>
+      <div class="disc-list" style="--ln: var(--line-w)">
+        <div class="disc-item"><p class="disc-n">01</p><p class="disc-name">Psychology</p><p class="disc-desc">Research methods, psychometrics, behavioural science, psychological assessment.</p></div>
+        <div class="disc-item"><p class="disc-n">02</p><p class="disc-name">Human Capital &amp; P&amp;O</p><p class="disc-desc">Talent systems, workforce advisory, compensation design, change management.</p></div>
+        <div class="disc-item"><p class="disc-n">03</p><p class="disc-name">Business &amp; Strategy</p><p class="disc-desc">Commercial strategy, stakeholder management, operations.</p></div>
+        <div class="disc-item"><p class="disc-n">04</p><p class="disc-name">Design &amp; Technology</p><p class="disc-desc">Python, R, SQL, Power BI, Tableau, Figma. Systems design and automation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK — gray -->
+  <section class="s g" style="--ln: var(--line-g)">
+    <p class="s-label">Selected Work</p>
+    <a href="work.html" class="work-row"><div><p class="wr-title">Workforce stabilisation during divisional crisis</p><p class="wr-meta">Change Management · P&amp;O · Advisory</p></div><p class="wr-num">/25</p></a>
+    <a href="work.html" class="work-row"><div><p class="wr-title">Competency framework design across client engagements</p><p class="wr-meta">Talent Acquisition · Assessment · Org Design</p></div><p class="wr-num">/25</p></a>
+    <a href="work.html" class="work-row"><div><p class="wr-title">Rp484.5B project portfolio — energy infrastructure</p><p class="wr-meta">Commercial Strategy · Procurement · Operations</p></div><p class="wr-num">/19</p></a>
+    <a href="work.html" class="work-row"><div><p class="wr-title">Regional market intelligence for healthcare expansion</p><p class="wr-meta">Market Research · Commercial Partnerships</p></div><p class="wr-num">/18</p></a>
+    <div style="margin-top:36px"><a href="work.html" class="text-link">All work &amp; case studies →</a></div>
+  </section>
+
+  <!-- PROJECTS — black -->
+  <section class="s b" style="--ln: var(--line-d)">
+    <p class="s-label">Self-Initiated Projects</p>
+    <a href="projects.html" class="work-row"><div><p class="wr-title" style="color:var(--white)">Python automation for research operations</p><p class="wr-meta" style="color:rgba(255,255,255,.35)">48-hour backlog → 1 minute · Built solo · Python</p></div><p class="wr-num">/23</p></a>
+    <a href="projects.html" class="work-row"><div><p class="wr-title" style="color:var(--white)">Psychometric assessment development</p><p class="wr-meta" style="color:rgba(255,255,255,.35)">Item writing · Construct validation · 20-day sprint</p></div><p class="wr-num">/23</p></a>
+    <a href="projects.html" class="work-row"><div><p class="wr-title" style="color:var(--white)">Decision-making framework for ambiguous situations</p><p class="wr-meta" style="color:rgba(255,255,255,.35)">Research · Psychology · Personal practice</p></div><p class="wr-num">/24</p></a>
+    <div style="margin-top:36px"><a href="projects.html" style="font-size:12px;font-weight:500;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px;display:inline-block">All projects →</a></div>
+  </section>
+
+  <!-- WRITING — cream -->
+  <section class="s c" style="--ln: var(--line-c)">
+    <p class="s-label">Writing</p>
+    <a href="post.html" class="writing-row"><span class="wcat">Journey</span><span class="wtitle">On being a generalist in a specialist world</span><span class="wmeta">Coming soon · 8 min</span></a>
+    <a href="post.html" class="writing-row"><span class="wcat">Knowledge</span><span class="wtitle">What psychology taught me about organisational design</span><span class="wmeta">Coming soon · 7 min</span></a>
+    <a href="post.html" class="writing-row"><span class="wcat">Reflections</span><span class="wtitle">Diagnosis before design — why the stated problem is rarely the real one</span><span class="wmeta">Coming soon · 6 min</span></a>
+    <a href="post.html" class="writing-row"><span class="wcat">Knowledge</span><span class="wtitle">Why most organisational change fails before it starts</span><span class="wmeta">Coming soon · 9 min</span></a>
+    <div style="margin-top:36px"><a href="writing.html" class="text-link">All writing →</a></div>
+  </section>
+
+  <!-- CREATIVE — white -->
+  <section class="s w" style="--ln: var(--line-w)">
+    <p class="s-label">Creative — Templates &amp; Designs</p>
+    <div class="cr-row"><div><p class="cr-name">Structured Interview Guide Builder</p><p class="cr-type">Notion · Template</p></div><span class="cr-badge badge-free">Free</span></div>
+    <div class="cr-row"><div><p class="cr-name">Change Readiness Assessment</p><p class="cr-type">PDF · Framework</p></div><span class="cr-badge badge-free">Free</span></div>
+    <div class="cr-row"><div><p class="cr-name">Stakeholder Mapping System</p><p class="cr-type">Figma · System</p></div><span class="cr-badge badge-prev">Preview</span></div>
+    <div class="cr-row dim"><div><p class="cr-name" style="color:var(--muted)">Org Design Canvas</p><p class="cr-type">Figma · Workshop Tool</p></div><span class="cr-badge badge-soon">Soon</span></div>
+    <div style="margin-top:36px"><a href="creative.html" class="text-link">Browse creative work →</a></div>
+  </section>
+
+  <!-- CTA — black -->
+  <section class="cta">
+    <h2 class="cta-h2">Let's talk about a role, collaboration, or an idea worth pursuing.</h2>
+    <div class="cta-btns">
+      <a href="/cdn-cgi/l/email-protection#631a0c1623060e020a0f4d000c0e" class="btn-light">Send an email</a>
+      <a href="about.html" class="btn-ghost-dark">Read more about me</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="fl">Your Name</span>
+    <div class="flinks">
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a

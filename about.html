@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --white:#FFFFFF;--cream:#F5F2E4;--gray:#E8E8E3;--black:#141414;
+      --muted:#888885;--faint:#BBBBBA;
+      --lw:#E0E0E0;--lc:#CCCCB8;--lg:#C8C8C2;--ld:rgba(255,255,255,0.1);
+      --font:'Helvetica Neue',HelveticaNeue,Helvetica,'Barlow',Arial,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    body{font-family:var(--font);font-size:14px;color:var(--black);-webkit-font-smoothing:antialiased;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    button{font-family:var(--font);cursor:pointer}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fi{opacity:0;animation:fadeIn .6s var(--ease) forwards}
+    .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.22s}.d4{animation-delay:.34s}
+    nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav-logo{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--black)}
+    .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+    .nav-links li a{font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--muted);transition:color .15s}
+    .nav-links li a:hover,.nav-links li a.active{color:var(--black)}
+    .nav-cta{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;transition:opacity .15s}
+    .nav-cta:hover{opacity:.45}
+    .nav-dk .nav-logo{color:rgba(255,255,255,.65)}
+    .nav-dk .nav-links li a{color:rgba(255,255,255,.35)}
+    .nav-dk .nav-links li a:hover,.nav-dk .nav-links li a.active{color:rgba(255,255,255,.85)}
+    .nav-dk .nav-cta{color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.25)}
+    .s{padding:88px 48px;border-bottom:.5px solid}
+    .s.w{background:var(--white);border-color:var(--lw);--ln:var(--lw)}
+    .s.c{background:var(--cream);border-color:var(--lc);--ln:var(--lc)}
+    .s.g{background:var(--gray);border-color:var(--lg);--ln:var(--lg)}
+    .s.b{background:var(--black);border-color:var(--ld);--ln:var(--ld)}
+    .s-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:52px;display:flex;align-items:center;gap:16px}
+    .s.b .s-label{color:rgba(255,255,255,.3)}
+    .s-label::after{content:'';flex:1;height:.5px;background:var(--ln,#E0E0E0)}
+    .big-h{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.05;color:var(--black)}
+    .s.b .big-h{color:var(--white)}
+    .body-p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:10px;max-width:560px}
+    .tlink{font-size:12px;font-weight:500;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;display:inline-block;margin-top:16px;transition:opacity .15s}
+    .tlink:hover{opacity:.45}
+    .s.b .tlink{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.25)}
+    .work-row{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .work-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .work-row:hover{opacity:.4}
+    .wr-title{font-size:clamp(18px,2.8vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1.1;margin-bottom:4px}
+    .s.b .wr-title{color:var(--white)}
+    .wr-meta{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .s.b .wr-meta{color:rgba(255,255,255,.3)}
+    .wr-num{font-size:clamp(14px,1.8vw,20px);font-weight:300;color:var(--faint);flex-shrink:0}
+    .s.b .wr-num{color:rgba(255,255,255,.18)}
+    .erow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:.5px solid var(--ln,#E0E0E0)}
+    .erow:first-child{border-top:.5px solid var(--ln,#E0E0E0)}
+    .er-title{font-size:13.5px;font-weight:500;color:var(--black);margin-bottom:2px;line-height:1.3}
+    .s.b .er-title{color:var(--white)}
+    .er-sub{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .er-yr{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;padding-top:2px;flex-shrink:0}
+    .wrow{display:flex;gap:24px;align-items:baseline;padding:17px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .wrow:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .wrow:hover{opacity:.4}
+    .wcat{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);min-width:76px;flex-shrink:0;padding-top:2px}
+    .wtitle{font-size:15px;font-weight:600;color:var(--black);flex:1;line-height:1.3;letter-spacing:-.01em}
+    .wmeta{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;flex-shrink:0}
+    .cr-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s}
+    .cr-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .cr-row:hover{opacity:.4}.cr-row.dim{opacity:.3;cursor:default}.cr-row.dim:hover{opacity:.3}
+    .cr-name{font-size:15px;font-weight:600;color:var(--black);margin-bottom:2px;letter-spacing:-.01em}
+    .cr-type{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .tag{font-size:10px;padding:2px 9px;border:.5px solid var(--faint);color:var(--muted);display:inline-block}
+    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+    .badge{font-size:9.5px;font-weight:500;letter-spacing:.04em;padding:3px 10px;border:1px solid;flex-shrink:0}
+    .badge-free{border-color:var(--black);color:var(--black)}
+    .badge-prev{border-color:var(--faint);color:var(--faint)}
+    .badge-soon{border-color:var(--faint);color:var(--faint);border-style:dashed}
+    .btn-dark{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--black);color:var(--white);border:1px solid var(--black);transition:opacity .15s}
+    .btn-dark:hover{opacity:.72}
+    .btn-ghost{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:var(--black);border:1px solid var(--lw);transition:border-color .15s}
+    .btn-ghost:hover{border-color:var(--black)}
+    .btn-light{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--cream);color:var(--black);border:1px solid var(--cream);transition:opacity .15s}
+    .btn-light:hover{opacity:.8}
+    .btn-ghost-dark{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);transition:opacity .15s}
+    .btn-ghost-dark:hover{opacity:.7}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .pull{border-left:1px solid var(--black);padding:4px 0 4px 20px;margin:20px 0}
+    .pull p{font-size:17px;font-weight:300;font-style:italic;line-height:1.45;color:var(--black)}
+    .s.b .pull{border-color:rgba(255,255,255,.25)}.s.b .pull p{color:rgba(255,255,255,.65)}
+    footer{background:var(--black);border-top:.5px solid rgba(255,255,255,.08);padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .fl{font-size:12px;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.5)}
+    .flinks{display:flex;gap:24px}
+    .flinks a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.22);transition:color .15s}
+    .flinks a:hover{color:rgba(255,255,255,.6)}
+    .fc{font-size:10px;color:rgba(255,255,255,.12)}
+    @media(max-width:900px){nav{padding:16px 24px}.s{padding:60px 24px}footer{padding:18px 24px;flex-direction:column;align-items:flex-start}}
+    @media(max-width:600px){.nav-links{display:none}.wr-title{font-size:20px}.wtitle{font-size:14px}.wmeta{display:none}}
+</style>
+</head>
+<body>
+<nav class="fi d1"><a href="index.html" class="nav-logo">Your Name</a><ul class="nav-links"><li><a href="about.html" class="active">About</a></li><li><a href="work.html">Work</a></li><li><a href="projects.html">Projects</a></li><li><a href="cv.html">CV</a></li><li><a href="creative.html">Creative</a></li><li><a href="writing.html">Writing</a></li><li><a href="/cdn-cgi/l/email-protection#067f697346636b676f6a2865696b" class="nav-cta">Say hello</a></li></ul></nav>
+<section class="s c fi d1" style="padding-top:96px">
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:start;max-width:1100px">
+    <div>
+      <div style="width:100%;aspect-ratio:3/4;background:#BBBBB5;margin-bottom:16px;overflow:hidden">
+        <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999;font-style:italic">Your photo</div>
+      </div>
+      <p style="font-size:14px;font-weight:400;color:var(--black);line-height:1.3;margin-bottom:12px"><strong>Your First Name</strong><br>Last Name</p>
+      <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:14px">
+        <a href="/cdn-cgi/l/email-protection#4f36203a0f2a222e2623612c2022" style="font-size:12px;font-weight:300;color:var(--muted);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'"><span class="__cf_email__" data-cfemail="6a13051f2a0f070b030644090507">[email&#160;protected]</span></a>
+        <p style="font-size:12px;font-weight:300;color:var(--muted)">Jakarta, Indonesia</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;color:var(--black);transition:opacity .15s" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='1'">LinkedIn →</a>
+        <a href="cv.pdf" target="_blank" rel="noopener" style="font-size:12px;font-weight:600;color:var(--black);transition:opacity .15s" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='1'">Download CV →</a>
+      </div>
+    </div>
+    <div>
+      <h1 class="big-h" style="font-size:clamp(40px,6vw,72px);margin-bottom:28px">Not one thing.<br>Intentionally.</h1>
+      <p class="body-p">Practitioner across organisational psychology, human capital, strategy, design, and technology. Background spans academic research, professional consulting, large-scale infrastructure, healthcare services, and international trade.</p>
+      <p class="body-p">Bachelor of Psychology, Cum Laude, Atma Jaya Catholic University — accelerated 3.5-year completion. Certified in HR (HRCI), Data Analytics and Project Management (Google). Fluent in Indonesian, English, and Korean.</p>
+    </div>
+  </div>
+</section>
+
+<section class="s w">
+  <p class="s-label">The foundation</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:1100px">
+    <div>
+      <p class="body-p">Psychology gave me a framework for asking the right questions before reaching for solutions. The formal training — in research methods, psychometrics, behavioural science, and psychological assessment — shaped a habit of working from evidence rather than assumption.</p>
+      <p class="body-p">I graduated Cum Laude in 3.5 years and spent much of my undergraduate years doing applied research: psychometric validation, cross-cultural mental health studies, neuropsychological assessment. I also taught test construction and research methods to over 150 students as a Teaching Assistant.</p>
+    </div>
+    <div>
+      <p class="body-p">Before completing my degree I had already worked across international trade, healthcare marketing, and large-scale infrastructure — a Rp484.5 billion project portfolio at PT Globalindo Energi. None of these roles required a psychology background. But each one benefited from it.</p>
+      <div class="pull"><p>Understanding how people make decisions under pressure is useful in every context. The discipline just changes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s g">
+  <p class="s-label">How I work</p>
+  <div style="max-width:680px">
+    <p class="body-p">The most consistent mistake I observe in organisations is moving from brief to solution without adequately understanding the problem. My approach is deliberately diagnostic. Most outcomes I am most proud of — reversed attrition, restored productivity, stabilised teams — came from correctly identifying what was wrong before anyone was asked to change anything.</p>
+    <p class="body-p">Most recently, in workforce advisory at Freespective Consulting, I directed full-cycle recruitment, designed competency frameworks, modelled total rewards, and intervened in organisational crises — often as the only HR function for clients who had none.</p>
+  </div>
+</section>
+
+<section class="s c">
+  <p class="s-label">Six disciplines. One through-line.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:1100px">
+    <div style="padding:20px 20px 20px 0;border-bottom:.5px solid var(--lc)"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">01</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Psychology</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Research methods, psychometrics, behavioural science, psychological assessment.</p></div>
+    <div style="padding:20px;border-bottom:.5px solid var(--lc)"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">02</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Human Capital &amp; P&amp;O</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Talent systems, workforce advisory, compensation design, change management.</p></div>
+    <div style="padding:20px 0 20px 20px;border-bottom:.5px solid var(--lc)"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">03</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Business &amp; Strategy</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Commercial strategy, stakeholder management, Rp484.5B portfolio.</p></div>
+    <div style="padding:20px 20px 0 0"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">04</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Design</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Systems design, visual communication, competency frameworks, dashboards.</p></div>
+    <div style="padding:20px"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">05</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Technology</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Python, R, SQL, Power BI, Tableau, Looker Studio. Automations and pipelines.</p></div>
+    <div style="padding:20px 0 0 20px"><p style="font-size:9.5px;font-weight:500;color:var(--faint);letter-spacing:.08em;margin-bottom:4px">06</p><p style="font-size:16px;font-weight:600;color:var(--black);margin-bottom:5px;letter-spacing:-.01em">Commercial</p><p style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.65">Market research, go-to-market, merchant acquisition, regional partnerships.</p></div>
+  </div>
+</section>
+
+<section class="s b">
+  <p class="s-label">Currently</p>
+  <div style="display:flex;flex-direction:column;max-width:680px">
+    <div style="padding:14px 0;border-bottom:.5px solid rgba(255,255,255,.1)"><p style="font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px">Research</p><p style="font-size:14px;font-weight:500;color:var(--white);margin-bottom:2px">Neuropsychology Cognitive Assessment in Older Adults</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4)">Atma Jaya Catholic University · Data collection in progress</p></div>
+    <div style="padding:14px 0;border-bottom:.5px solid rgba(255,255,255,.1)"><p style="font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px">Reading</p><p style="font-size:14px;font-weight:500;color:var(--white);margin-bottom:2px">Add your current book here</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4)">Author · Field</p></div>
+    <div style="padding:14px 0"><p style="font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:4px">Building</p><p style="font-size:14px;font-weight:500;color:var(--white);margin-bottom:2px">This site — and the tools on the Creative page</p><p style="font-size:12px;font-weight:300;color:rgba(255,255,255,.4)">Ongoing</p></div>
+  </div>
+</section>
+
+<section class="s w">
+  <p class="s-label">Let's talk</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;max-width:900px">
+    <div>
+      <h2 class="big-h" style="font-size:clamp(32px,4vw,48px);margin-bottom:16px">Get in touch</h2>
+      <p class="body-p">Open to conversations about roles, consulting engagements, research collaborations, or ideas worth thinking through.</p>
+      <div class="btns" style="margin-top:24px"><a href="/cdn-cgi/l/email-protection#ceb7a1bb8eaba3afa7a2e0ada1a3" class="btn-dark">Send an email</a><a href="cv.html" class="btn-ghost">View full CV</a></div>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <a href="/cdn-cgi/l/email-protection#a8d1c7dde8cdc5c9c1c486cbc7c5" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:.5px solid var(--lw);transition:opacity .15s" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='1'"><span style="font-size:13px;font-weight:600;color:var(--black)">Email</span><span style="font-size:12px;font-weight:300;color:var(--muted)"><span class="__cf_email__" data-cfemail="8cf5e3f9cce9e1ede5e0a2efe3e1">[email&#160;protected]</span> →</span></a>
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:.5px solid var(--lw);transition:opacity .15s" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='1'"><span style="font-size:13px;font-weight:600;color:var(--black)">LinkedIn</span><span style="font-size:12px;font-weight:300;color:var(--muted)">linkedin.com/in/yourhandle →</span></a>
+      <a href="cv.pdf" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:.5px solid var(--lw);transition:opacity .15s" onmouseover="this.style.opacity='.45'" onmouseout="this.style.opacity='1'"><span style="font-size:13px;font-weight:600;color:var(--black)">CV — PDF</span><span style="font-size:12px;font-weight:300;color:var(--muted)">Download résumé →</span></a>
+    </div>
+  </div>
+</secti

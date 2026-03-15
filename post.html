@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post — Your Name</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    :root{
+      --white:#FFFFFF;--cream:#F5F2E4;--gray:#E8E8E3;--black:#141414;
+      --muted:#888885;--faint:#BBBBBA;
+      --lw:#E0E0E0;--lc:#CCCCB8;--lg:#C8C8C2;--ld:rgba(255,255,255,0.1);
+      --font:'Helvetica Neue',HelveticaNeue,Helvetica,'Barlow',Arial,sans-serif;
+      --ease:cubic-bezier(0.16,1,0.3,1);
+    }
+    body{font-family:var(--font);font-size:14px;color:var(--black);-webkit-font-smoothing:antialiased;line-height:1.5}
+    a{color:inherit;text-decoration:none}
+    button{font-family:var(--font);cursor:pointer}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .fi{opacity:0;animation:fadeIn .6s var(--ease) forwards}
+    .d1{animation-delay:.04s}.d2{animation-delay:.12s}.d3{animation-delay:.22s}.d4{animation-delay:.34s}
+    nav{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav-logo{font-size:12.5px;font-weight:500;letter-spacing:.03em;color:var(--black)}
+    .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+    .nav-links li a{font-size:11px;font-weight:400;letter-spacing:.06em;color:var(--muted);transition:color .15s}
+    .nav-links li a:hover,.nav-links li a.active{color:var(--black)}
+    .nav-cta{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;transition:opacity .15s}
+    .nav-cta:hover{opacity:.45}
+    .nav-dk .nav-logo{color:rgba(255,255,255,.65)}
+    .nav-dk .nav-links li a{color:rgba(255,255,255,.35)}
+    .nav-dk .nav-links li a:hover,.nav-dk .nav-links li a.active{color:rgba(255,255,255,.85)}
+    .nav-dk .nav-cta{color:rgba(255,255,255,.55);border-color:rgba(255,255,255,.25)}
+    .s{padding:88px 48px;border-bottom:.5px solid}
+    .s.w{background:var(--white);border-color:var(--lw);--ln:var(--lw)}
+    .s.c{background:var(--cream);border-color:var(--lc);--ln:var(--lc)}
+    .s.g{background:var(--gray);border-color:var(--lg);--ln:var(--lg)}
+    .s.b{background:var(--black);border-color:var(--ld);--ln:var(--ld)}
+    .s-label{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:52px;display:flex;align-items:center;gap:16px}
+    .s.b .s-label{color:rgba(255,255,255,.3)}
+    .s-label::after{content:'';flex:1;height:.5px;background:var(--ln,#E0E0E0)}
+    .big-h{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.025em;line-height:1.05;color:var(--black)}
+    .s.b .big-h{color:var(--white)}
+    .body-p{font-size:13.5px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:10px;max-width:560px}
+    .tlink{font-size:12px;font-weight:500;color:var(--black);border-bottom:1px solid var(--black);padding-bottom:1px;display:inline-block;margin-top:16px;transition:opacity .15s}
+    .tlink:hover{opacity:.45}
+    .s.b .tlink{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.25)}
+    .work-row{display:flex;justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .work-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .work-row:hover{opacity:.4}
+    .wr-title{font-size:clamp(18px,2.8vw,30px);font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1.1;margin-bottom:4px}
+    .s.b .wr-title{color:var(--white)}
+    .wr-meta{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .s.b .wr-meta{color:rgba(255,255,255,.3)}
+    .wr-num{font-size:clamp(14px,1.8vw,20px);font-weight:300;color:var(--faint);flex-shrink:0}
+    .s.b .wr-num{color:rgba(255,255,255,.18)}
+    .erow{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 0;border-bottom:.5px solid var(--ln,#E0E0E0)}
+    .erow:first-child{border-top:.5px solid var(--ln,#E0E0E0)}
+    .er-title{font-size:13.5px;font-weight:500;color:var(--black);margin-bottom:2px;line-height:1.3}
+    .s.b .er-title{color:var(--white)}
+    .er-sub{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .er-yr{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;padding-top:2px;flex-shrink:0}
+    .wrow{display:flex;gap:24px;align-items:baseline;padding:17px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s;color:inherit;text-decoration:none}
+    .wrow:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .wrow:hover{opacity:.4}
+    .wcat{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);min-width:76px;flex-shrink:0;padding-top:2px}
+    .wtitle{font-size:15px;font-weight:600;color:var(--black);flex:1;line-height:1.3;letter-spacing:-.01em}
+    .wmeta{font-size:11px;font-weight:300;color:var(--faint);white-space:nowrap;flex-shrink:0}
+    .cr-row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:.5px solid var(--ln,#E0E0E0);cursor:pointer;transition:opacity .15s}
+    .cr-row:first-of-type{border-top:.5px solid var(--ln,#E0E0E0)}
+    .cr-row:hover{opacity:.4}.cr-row.dim{opacity:.3;cursor:default}.cr-row.dim:hover{opacity:.3}
+    .cr-name{font-size:15px;font-weight:600;color:var(--black);margin-bottom:2px;letter-spacing:-.01em}
+    .cr-type{font-size:11.5px;font-weight:300;color:var(--muted)}
+    .tag{font-size:10px;padding:2px 9px;border:.5px solid var(--faint);color:var(--muted);display:inline-block}
+    .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+    .badge{font-size:9.5px;font-weight:500;letter-spacing:.04em;padding:3px 10px;border:1px solid;flex-shrink:0}
+    .badge-free{border-color:var(--black);color:var(--black)}
+    .badge-prev{border-color:var(--faint);color:var(--faint)}
+    .badge-soon{border-color:var(--faint);color:var(--faint);border-style:dashed}
+    .btn-dark{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--black);color:var(--white);border:1px solid var(--black);transition:opacity .15s}
+    .btn-dark:hover{opacity:.72}
+    .btn-ghost{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:var(--black);border:1px solid var(--lw);transition:border-color .15s}
+    .btn-ghost:hover{border-color:var(--black)}
+    .btn-light{font-size:11px;font-weight:500;letter-spacing:.05em;padding:11px 26px;background:var(--cream);color:var(--black);border:1px solid var(--cream);transition:opacity .15s}
+    .btn-light:hover{opacity:.8}
+    .btn-ghost-dark{font-size:11px;font-weight:400;letter-spacing:.05em;padding:11px 26px;background:transparent;color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15);transition:opacity .15s}
+    .btn-ghost-dark:hover{opacity:.7}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .pull{border-left:1px solid var(--black);padding:4px 0 4px 20px;margin:20px 0}
+    .pull p{font-size:17px;font-weight:300;font-style:italic;line-height:1.45;color:var(--black)}
+    .s.b .pull{border-color:rgba(255,255,255,.25)}.s.b .pull p{color:rgba(255,255,255,.65)}
+    footer{background:var(--black);border-top:.5px solid rgba(255,255,255,.08);padding:22px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+    .fl{font-size:12px;font-weight:500;letter-spacing:.03em;color:rgba(255,255,255,.5)}
+    .flinks{display:flex;gap:24px}
+    .flinks a{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.22);transition:color .15s}
+    .flinks a:hover{color:rgba(255,255,255,.6)}
+    .fc{font-size:10px;color:rgba(255,255,255,.12)}
+    @media(max-width:900px){nav{padding:16px 24px}.s{padding:60px 24px}footer{padding:18px 24px;flex-direction:column;align-items:flex-start}}
+    @media(max-width:600px){.nav-links{display:none}.wr-title{font-size:20px}.wtitle{font-size:14px}.wmeta{display:none}}
+</style>
+</head>
+<body>
+<nav class="fi d1"><a href="index.html" class="nav-logo">Your Name</a><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="projects.html">Projects</a></li><li><a href="cv.html">CV</a></li><li><a href="creative.html">Creative</a></li><li><a href="writing.html" class="active">Writing</a></li><li><a href="/cdn-cgi/l/email-protection#add4c2d8edc8c0ccc4c183cec2c0" class="nav-cta">Say hello</a></li></ul></nav>
+<div style="position:fixed;top:0;left:0;right:0;height:1.5px;background:var(--black);width:0;z-index:200;transition:width .1s linear" id="prog"></div>
+
+<section class="s w fi d1" style="padding-top:88px">
+  <p style="font-size:12px;color:var(--muted);margin-bottom:28px"><a href="writing.html" style="transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">Writing</a> &nbsp;·&nbsp; Journey</p>
+  <div style="display:grid;grid-template-columns:1fr 180px;gap:56px;align-items:start;max-width:1100px">
+    <div>
+      <p style="font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px">Journey</p>
+      <h1 class="big-h" style="font-size:clamp(28px,4.5vw,52px);margin-bottom:16px;max-width:640px">On being a generalist in a specialist world</h1>
+      <p style="font-size:16px;font-weight:300;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:22px">At some point I stopped waiting for a single title that would contain everything I do. This is about what happened after that.</p>
+      <div style="display:flex;gap:12px;align-items:center;font-size:12px;color:var(--faint);flex-wrap:wrap"><span>Coming soon</span><span>·</span><span>8 min read</span><span>·</span><div class="tags" style="margin-top:0"><span class="tag">Journey</span><span class="tag">Career</span><span class="tag">Identity</span></div></div>
+    </div>
+    <aside style="position:sticky;top:80px;padding-top:4px">
+      <p style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--black)">In this post</p>
+      <a href="#s1" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lw);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">The specialist myth</a>
+      <a href="#s2" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lw);transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">What a generalist does</a>
+      <a href="#s3" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">Stopping the apology</a>
+      <div style="margin-top:20px;border:.5px solid var(--lw);padding:12px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--black);line-height:1">8</span>
+        <span style="font-size:11px;font-weight:300;color:var(--muted)">minute<br>read</span>
+      </div>
+      <div style="margin-top:20px">
+        <p style="font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--black)">Share</p>
+        <span onclick="navigator.clipboard.writeText(location.href)" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;border-bottom:.5px solid var(--lw);cursor:pointer;transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">Copy link</span>
+        <a href="https://linkedin.com/share" target="_blank" style="display:block;font-size:12px;font-weight:300;color:var(--muted);padding:6px 0;transition:color .15s" onmouseover="this.style.color='#141414'" onmouseout="this.style.color='#888885'">Share on LinkedIn</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="s c">
+  <div style="max-width:640px">
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:22px">The question comes up in almost every introduction. "So what do you do?" And for years I'd watch myself hedge — listing three or four things with the kind of apologetic pacing that signals you know this is too much. Psychology. People and org. Strategy. Design. Tech. "It's a bit all over the place," I'd usually add, preemptively.</p>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:40px">The preemptive apology is the tell. It's the sound of someone who has internalised the idea that breadth is a liability.</p>
+    <h2 id="s1" style="font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">The specialist myth</h2>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:22px">We live in a world that rewards specialists. Job descriptions are written for them. Career ladders are built for them. The entire logic of professional identity assumes a single lane. Specialisation has real advantages — deep expertise in a narrow domain compounds in ways that breadth can't.</p>
+    <div class="pull" style="margin-bottom:28px"><p>The question isn't whether to specialise. It's whether the problem you're solving actually lives inside one discipline.</p></div>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:40px">And most interesting problems don't. They sit at the edges — between psychology and design, between organisational behaviour and technology, between commercial strategy and human motivation.</p>
+    <h2 id="s2" style="font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">What a generalist actually does</h2>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:22px">The most useful frame I've found: specialists go deep, generalists go wide — but that misses what a generalist actually brings. It's not just breadth. It's <strong style="font-weight:600;color:var(--black)">translation</strong>.</p>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:40px">The practical value of working across multiple fields isn't that you know a bit of everything. It's that you can hold a conversation on both sides of a boundary that most people can't cross.</p>
+    <h2 id="s3" style="font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--black);margin-bottom:14px">The thing I stopped apologising for</h2>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:22px">At some point I stopped framing my range as a liability. Not because I convinced myself it wasn't a liability in certain contexts — it still is. But because I started understanding which contexts it wasn't.</p>
+    <p style="font-size:15px;font-weight:300;color:var(--muted);line-height:1.9">I still get the question. I've gotten better at the answer — not because I've simplified what I do, but because I've stopped apologising for how I do it. The range is the thing.</p>
+  </div>
+</section>
+
+<section class="s g">
+  <p class="s-label">More writing</p>
+  <a href="post.html" class="wrow"><span class="wcat">Knowledge</span><span class="wtitle">What psychology taught me about organisational design</span><span class="wmeta">Coming soon · 7 min</span></a>
+  <a href="post.html" class="wrow"><span class="wcat">Journey</span><span class="wtitle">Learning to explain what I do without apologising for it</span><span class="wmeta">Coming soon · 6 min</span></a>
+  <a href="post.html" class="wrow"><span class="wcat">Reflections</span><span class="wtitle">Diagnosis before design — why the stated problem is rarely the real one</span><span class="wmeta">Coming soon · 6 min</span></a>
+</section>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const pct=(d.scrollTop)/(d.scrollHeight-d.clientHeight)*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+</script>
+<footer><span class="fl">Your Name</span><div class="flinks"><a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a><a href="/cdn-cgi/l/e
